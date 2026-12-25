@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "kitchen_corner"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

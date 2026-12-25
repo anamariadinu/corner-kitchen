@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The quote engine behind Corner Kitchen, published under the MIT licence for any small showroom to reuse.">
+    <title>Quote engine, open source · Corner Kitchen</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../">Corner <span>Kitchen</span></a>
+      <nav aria-label="Main">
+        <a href="../#prices">Price list</a>
+        <a href="../#offer">Your offer</a>
+        <a href="./">Open source</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Shared with the community</p>
+        <h1>The quote engine,<br>open source.</h1>
+        <p class="lede">The code that prices every offer on this site, published under the MIT licence. No dependencies, no server, no model. Any small showroom can drop it in and let any agent get a priced, itemised offer.</p>
+      </section>
+
+      <section>
+        <h2>Why this exists</h2>
+        <p>A language model should not do arithmetic that a customer will read. On this site the model talks, asks the right questions and explains the offer; this engine decides what each line costs, from a published price list. The same inputs always give the same offer, so a visitor, an agent and the showroom can all check the same numbers.</p>
+        <p>Most small showrooms cannot join a platform and do not have a developer. This is one small piece they can own: a price list in JSON, an engine, and a page.</p>
+      </section>
+
+      <section>
+        <h2>The files</h2>
+        <ul class="plain">
+          <li><a href="quote-engine.js">quote-engine.js</a>: the engine, MIT licence, no dependencies. <code>buildOffer(priceList, inputs)</code> returns the lines, the total, the assumptions, or a refusal with the field that is wrong.</li>
+          <li><a href="price-list.example.json">price-list.example.json</a>: the price list this site publishes, as data.</li>
+          <li><a href="LICENSE">LICENSE</a>: MIT. Copy it, change it, sell with it.</li>
+        </ul>
+        <p>The page you are on is static, and so is the engine: it runs in the visitor's browser.</p>
+      </section>
+
+      <section>
+        <h2>How to use it</h2>
+        <ol class="plain">
+          <li>Write your price list as JSON, in the shape of the example: cabinets per metre, worktops per square metre, appliance packages, and the fixed lines such as plinth, sink, fitting and delivery.</li>
+          <li>Import <code>buildOffer</code> from <code>quote-engine.js</code> and call it with the room's sizes and the visitor's choices.</li>
+          <li>Show the lines it returns. When you make the site agentic, wrap the same call as a site action, so the agent and the page price the kitchen with the same function.</li>
+        </ol>
+        <p>The engine refuses inputs it cannot price, such as a run shorter than the price list covers, and it says which field to fix. That refusal is what an agent gets too, so it can ask the visitor for the missing detail instead of inventing a number.</p>
+      </section>
+
+      <section>
+        <h2>Try it</h2>
+        <p>This runs the engine in your browser with the published price list.</p>
+        <div class="panel">
+          <label for="t-length">Long side (m)</label>
+          <input id="t-length" type="number" step="0.1" value="3.4">
+          <label for="t-width">Short side (m)</label>
+          <input id="t-width" type="number" step="0.1" value="2.6">
+          <label for="t-cabinet">Cabinet</label>
+          <select id="t-cabinet"></select>
+          <label for="t-worktop">Worktop</label>
+          <select id="t-worktop"></select>
+          <button id="t-run" type="button">Price it</button>
+          <pre id="t-out" class="small" hidden></pre>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Corner Kitchen · a fictional showroom for the Open Agentic Web Challenge · quote engine MIT licensed.</p>
+    </footer>
+    <script type="module">
+      import { buildOffer } from "./quote-engine.js";
+      const list = await (await fetch("./price-list.example.json")).json();
+      const cabinet = document.getElementById("t-cabinet");
+      const worktop = document.getElementById("t-worktop");
+      for (const c of list.cabinets) {
+        const o = document.createElement("option");
+        o.value = c.id;
+        o.textContent = `${c.name} (${c.perMetre} lei/m)`;
+        cabinet.append(o);
+      }
+      for (const w of list.worktops) {
+        const o = document.createElement("option");
+        o.value = w.id;
+        o.textContent = `${w.name} (${w.perSquareMetre} lei/m2)`;
+        worktop.append(o);
+      }
+      document.getElementById("t-run").addEventListener("click", () => {
+        const result = buildOffer(list, {
+          lengthMetres: document.getElementById("t-length").value,
+          widthMetres: document.getElementById("t-width").value,
+          layout: "l_shape",
+          cabinet: cabinet.value,
+          worktop: worktop.value,
+          appliances: "none",
+        });
+        const out = document.getElementById("t-out");
+        out.hidden = false;
+        out.textContent = JSON.stringify(result, null, 2);
+      });
+    </script>
+  </body>
+</html>

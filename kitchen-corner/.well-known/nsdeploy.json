@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kitchen_corner",
+      "front_man": "kitchen_consultant",
+      "aliases": [
+        "kitchen_corner",
+        "kitchen_consultant"
+      ],
+      "url": "kitchen_corner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

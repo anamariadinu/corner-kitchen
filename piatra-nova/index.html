@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Piatra Nova, a stone supplier in Timisoara: quartz and granite slabs for worktops, stock, prices per square metre and cutting times.">
+    <title>Piatra Nova · stone for worktops · Timisoara</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">Piatra <span>Nova</span></a>
+      <nav aria-label="Main">
+        <a href="#materials">Materials</a>
+        <a href="#stock">Stock</a>
+        <a href="#rules">How we work</a>
+        <a href="#assistant">Ask us</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Calea Aradului 112 · Timisoara</p>
+        <h1>Stone for worktops,<br>cut in Timisoara.</h1>
+        <p class="lede">Quartz and granite slabs for kitchen makers and fabricators. Stock, price per square metre and cutting time, in the open.</p>
+        <p class="demo-note">A fictional supplier built for the Open Agentic Web Challenge. Every quantity, price and lead time is invented. Nothing is sold here.</p>
+      </section>
+
+      <section id="materials">
+        <h2>Materials</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Materials, slab sizes and prices</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">Material</th><th scope="col">Slab</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr><td>PN-QZ-CAL</td><td>Quartz, Calacatta look</td><td>3.20 x 1.60 m</td><td>1,180 lei / m²</td></tr>
+              <tr><td>PN-QZ-BIA</td><td>Quartz, Bianco</td><td>3.20 x 1.60 m</td><td>980 lei / m²</td></tr>
+              <tr><td>PN-GR-NER</td><td>Granite, Nero</td><td>3.00 x 1.50 m</td><td>870 lei / m²</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="stock">
+        <h2>Stock today</h2>
+        <p class="section-note">One slab covers about 5.1 square metres. A job needs whole slabs. Cutting takes two working days after the slab is chosen.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Slabs in stock and lead time</caption>
+            <thead><tr><th scope="col">Material</th><th scope="col">Slabs in stock</th><th scope="col">Lead time</th></tr></thead>
+            <tbody>
+              <tr><td>Quartz, Calacatta look</td><td>6</td><td>5 working days</td></tr>
+              <tr><td>Quartz, Bianco</td><td>0</td><td>14 working days</td></tr>
+              <tr><td>Granite, Nero</td><td>2</td><td>8 working days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <form id="check-form">
+            <label for="material">Check a material for a job</label>
+            <select id="material" name="material"></select>
+            <label for="area">Area needed (m²)</label>
+            <input id="area" name="area" type="number" step="0.1" min="0.1" max="60" value="2.2" required>
+            <button type="submit">Check stock and lead time</button>
+          </form>
+          <p id="check-result" class="receipt" hidden></p>
+        </div>
+      </section>
+
+      <section id="rules">
+        <h2>How we work</h2>
+        <ul class="plain">
+          <li>We sell to kitchens and fabricators, not directly to the public.</li>
+          <li>Cutting takes two working days after the slab is chosen.</li>
+          <li>Delivery inside Timis county only, with our own transport.</li>
+          <li>No orders or deposits on this site. A person confirms every job.</li>
+        </ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Piatra Nova</h2>
+        <p>Ask which material is in stock for a job, what it costs per square metre and how long cutting takes. This assistant also answers other agentic websites that call it.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="open">
+        <h2>Open to other agents</h2>
+        <p>The <a href="agent-manifest.json">manifest</a>, the <a href="piatra_nova.network.json">network</a> and the <a href="links.json">link map</a> are public. A kitchen site can ask this one for stock and lead time through its action bridge, and the visitor's own key runs the answer.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Piatra Nova · Calea Aradului 112, Timisoara · a fictional supplier for the Open Agentic Web Challenge.</p>
+    </footer>
+  </body>
+</html>

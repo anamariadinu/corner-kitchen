@@ -1,0 +1,80 @@
+{
+  "brand": "Corner Kitchen assistant",
+  "networks": [
+    {
+      "name": "kitchen_corner",
+      "front_man": "kitchen_consultant",
+      "hocon": "./kitchen_corner.network.json",
+      "description": "Price a kitchen from Corner Kitchen's published price list, line by line, and book a free measuring visit at the showroom in Timisoara.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What does a straight kitchen of 3.2 by 2.4 metres cost in the Compact melamine finish with a laminate worktop?",
+        "Price an L shaped kitchen, 3.4 by 2.6 metres, Linea handleless, quartz worktop, pyrolytic oven and induction hob, budget 20000 lei.",
+        "Is that quartz worktop in stock, and how long does it take?",
+        "Book the measuring visit for Thursday at 16:00, my name is Ana.",
+        "Can you deliver to Bucharest and can you knock down a wall?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://piatra-nova.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the stone supplier in allowed_peers, after the visitor agrees, plus this page's own actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kitchen_corner",
+    "front_man": "kitchen_consultant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f4a3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kitchen_corner",
+        "front_man": "kitchen_consultant",
+        "aliases": [
+          "kitchen_corner",
+          "kitchen_consultant"
+        ],
+        "url": "kitchen_corner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_showroom_state",
+      "build_offer",
+      "book_visit"
+    ]
+  }
+}

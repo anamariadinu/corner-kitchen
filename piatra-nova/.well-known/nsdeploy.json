@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "piatra_nova",
+      "front_man": "slab_desk",
+      "aliases": [
+        "piatra_nova",
+        "slab_desk"
+      ],
+      "url": "piatra_nova"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

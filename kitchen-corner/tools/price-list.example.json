@@ -1,0 +1,94 @@
+{
+  "id": "KC-PL-2026-12",
+  "validUntil": "2027-03-31",
+  "currency": "lei",
+  "vat": "Prices include 21% VAT.",
+  "geometry": {
+    "worktopDepthPerMetre": 0.65,
+    "doorWidth": 0.6,
+    "cornerDeduction": 0.6,
+    "minRun": 1.8,
+    "maxRun": 9
+  },
+  "cabinets": [
+    {
+      "id": "linea_matt",
+      "code": "KC-CAB-LINEA",
+      "name": "Linea handleless, matt lacquer",
+      "perMetre": 2450,
+      "handleCode": null,
+      "handlePerDoor": 0
+    },
+    {
+      "id": "oak_shaker",
+      "code": "KC-CAB-OAK",
+      "name": "Oak shaker, painted frame",
+      "perMetre": 2150,
+      "handleCode": "KC-HANDLE-OAK",
+      "handlePerDoor": 45
+    },
+    {
+      "id": "compact_mel",
+      "code": "KC-CAB-COMP",
+      "name": "Compact melamine",
+      "perMetre": 1380,
+      "handleCode": "KC-HANDLE-COMP",
+      "handlePerDoor": 25
+    }
+  ],
+  "worktops": [
+    {
+      "id": "quartz_calacatta",
+      "code": "KC-TOP-QZ",
+      "name": "Quartz, Calacatta look",
+      "perSquareMetre": 1950,
+      "stone": true
+    },
+    {
+      "id": "granite_nero",
+      "code": "KC-TOP-GR",
+      "name": "Granite, Nero",
+      "perSquareMetre": 1450,
+      "stone": true
+    },
+    {
+      "id": "laminate_hpl",
+      "code": "KC-TOP-HPL",
+      "name": "Laminate HPL",
+      "perSquareMetre": 480,
+      "stone": false
+    }
+  ],
+  "appliances": [
+    {
+      "id": "pkg_basic",
+      "code": "KC-APP-BASIC",
+      "name": "Oven, hob and hood",
+      "price": 4200
+    },
+    {
+      "id": "pkg_pyro",
+      "code": "KC-APP-PYRO",
+      "name": "Pyrolytic oven, induction hob and hood",
+      "price": 6800
+    }
+  ],
+  "fixed": {
+    "plinth": {
+      "code": "KC-PLINTH",
+      "perMetre": 85
+    },
+    "sink": {
+      "code": "KC-SINK-01",
+      "price": 780
+    },
+    "fitting": {
+      "code": "KC-FIT",
+      "perMetre": 320
+    },
+    "delivery": {
+      "code": "KC-DELIV",
+      "price": 450
+    }
+  }
+}

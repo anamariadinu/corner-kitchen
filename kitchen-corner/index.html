@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Corner Kitchen, a small kitchen showroom in Timisoara: three kitchens, a published price list, a priced offer line by line and a free measuring visit.">
+    <title>Corner Kitchen · Timisoara</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">Corner <span>Kitchen</span></a>
+      <nav aria-label="Main">
+        <a href="#kitchens">Kitchens</a>
+        <a href="#prices">Price list</a>
+        <a href="#offer">Your offer</a>
+        <a href="#visit">Visit us</a>
+        <a href="#assistant">Ask us</a>
+        <a href="tools/">Open source</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Str. Fabricii 14 · Timisoara</p>
+        <h1 id="hero-title">A small showroom.<br>Prices you can check.</h1>
+        <p class="lede">Three kitchens, one published price list, and an offer you can see line by line before you visit. Bring your own AI assistant, or use ours.</p>
+        <p class="demo-note">A fictional showroom built for the Open Agentic Web Challenge. Every price, product code and booking here is invented. Nothing is paid and nothing is delivered.</p>
+      </section>
+
+      <section id="kitchens" aria-labelledby="kitchens-title">
+        <h2 id="kitchens-title">Three kitchens</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-art art-linea" aria-hidden="true"></div>
+            <h3>Linea</h3>
+            <p>Handleless fronts in matt lacquer. The quiet one, with the push-to-open doors.</p>
+            <p class="meta">From 2,450 lei per metre of run</p>
+          </article>
+          <article class="card">
+            <div class="card-art art-oak" aria-hidden="true"></div>
+            <h3>Oak &amp; White</h3>
+            <p>Painted shaker frame with oak veneer columns. The one people photograph.</p>
+            <p class="meta">From 2,150 lei per metre of run</p>
+          </article>
+          <article class="card">
+            <div class="card-art art-compact" aria-hidden="true"></div>
+            <h3>Compact</h3>
+            <p>Melamine fronts for rentals and small flats. Square, honest, easy to clean.</p>
+            <p class="meta">From 1,380 lei per metre of run</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="prices" aria-labelledby="prices-title">
+        <h2 id="prices-title">The price list</h2>
+        <p class="section-note">Price list <strong>KC-PL-2026-12</strong>, valid until 31 March 2027. Prices include 21% VAT. Fitting is by our own team; the worktop is cut for the sink and the hob.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Corner Kitchen price list</caption>
+            <thead>
+              <tr><th scope="col">Code</th><th scope="col">What</th><th scope="col">Price</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>KC-CAB-LINEA</td><td>Cabinets, Linea handleless</td><td>2,450 lei / m</td></tr>
+              <tr><td>KC-CAB-OAK</td><td>Cabinets, Oak shaker</td><td>2,150 lei / m</td></tr>
+              <tr><td>KC-CAB-COMP</td><td>Cabinets, Compact melamine</td><td>1,380 lei / m</td></tr>
+              <tr><td>KC-TOP-QZ</td><td>Worktop, quartz Calacatta</td><td>1,950 lei / m²</td></tr>
+              <tr><td>KC-TOP-GR</td><td>Worktop, granite Nero</td><td>1,450 lei / m²</td></tr>
+              <tr><td>KC-TOP-HPL</td><td>Worktop, laminate HPL</td><td>480 lei / m²</td></tr>
+              <tr><td>KC-PLINTH</td><td>Plinth, matched</td><td>85 lei / m</td></tr>
+              <tr><td>KC-SINK-01</td><td>Sink and tap</td><td>780 lei</td></tr>
+              <tr><td>KC-APP-BASIC</td><td>Oven, hob and hood</td><td>4,200 lei</td></tr>
+              <tr><td>KC-APP-PYRO</td><td>Pyrolytic oven, induction hob and hood</td><td>6,800 lei</td></tr>
+              <tr><td>KC-FIT</td><td>Fitting</td><td>320 lei / m</td></tr>
+              <tr><td>KC-DELIV</td><td>Delivery, Timis county</td><td>450 lei</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="offer" aria-labelledby="offer-title">
+        <h2 id="offer-title">Your offer, line by line</h2>
+        <p class="section-note">Put in the size of your room and what you like. The page prices it from the list above, with the same code the assistant uses. It is an estimate from your own sizes; it becomes final after the measuring visit.</p>
+        <div class="offer-layout">
+          <form id="offer-form" class="panel">
+            <label for="length">Long side of the room (m)</label>
+            <input id="length" name="length" type="number" step="0.1" min="1.2" max="8" value="3.4" required>
+            <label for="width">Short side of the room (m)</label>
+            <input id="width" name="width" type="number" step="0.1" min="1.2" max="8" value="2.6" required>
+            <label for="layout">Layout</label>
+            <select id="layout" name="layout"></select>
+            <label for="finish">Finish</label>
+            <select id="finish" name="finish"></select>
+            <label for="worktop">Worktop</label>
+            <select id="worktop" name="worktop"></select>
+            <label for="appliances">Appliances</label>
+            <select id="appliances" name="appliances"></select>
+            <label for="budget">Budget in lei (optional)</label>
+            <input id="budget" name="budget" type="number" step="500" min="3000" max="200000" placeholder="20000">
+            <label class="check"><input id="pickup" name="pickup" type="checkbox"> I will collect from the showroom</label>
+            <button type="submit">Price my kitchen</button>
+          </form>
+          <div class="panel offer-panel">
+            <p id="offer-empty">No offer yet. Fill in the size and press <em>Price my kitchen</em>, or ask the assistant below.</p>
+            <div id="offer-table-wrap" hidden>
+              <table>
+                <caption class="visually-hidden">The priced offer</caption>
+                <thead><tr><th scope="col">Code</th><th scope="col">Line</th><th scope="col">Qty</th><th scope="col">Total</th></tr></thead>
+                <tbody id="offer-body"></tbody>
+              </table>
+              <p class="offer-total">Total <strong id="offer-summary">0 lei</strong></p>
+              <p id="offer-note" class="small"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" aria-labelledby="visit-title">
+        <h2 id="visit-title">Visit us</h2>
+        <p class="section-note">Str. Fabricii 14, Timisoara. Monday to Friday 10:00 to 18:00, Saturday 10:00 to 14:00. The measuring visit at your home is free and takes about 40 minutes.</p>
+        <div id="booking-panel" class="panel" hidden>
+          <form id="booking-form">
+            <div class="row">
+              <div>
+                <label for="visit-date">Day</label>
+                <input id="visit-date" name="date" type="date" required>
+              </div>
+              <div>
+                <label for="visit-time">Hour</label>
+                <select id="visit-time" name="time"></select>
+              </div>
+            </div>
+            <label for="visit-name">Name for the visit</label>
+            <input id="visit-name" name="name" maxlength="80" required>
+            <label for="visit-note">Anything we should know (optional)</label>
+            <input id="visit-note" name="note" maxlength="200" placeholder="Third floor, no lift">
+            <button type="submit">Book the measuring visit</button>
+          </form>
+          <p id="booking-status" role="status" class="small"></p>
+          <p id="booking-receipt" class="receipt" hidden></p>
+        </div>
+        <p class="section-note">Book a visit above once you have an offer, or ask the assistant to book it for you.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Corner Kitchen</h2>
+        <p>Price a kitchen from the published list, see every line, ask the stone supplier about a worktop, and book the free measuring visit. The assistant runs in your browser on your own AI key.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="open" aria-labelledby="open-title">
+        <h2 id="open-title">This site is agentic</h2>
+        <p>Everything an agent needs is public: the <a href="agent-manifest.json">manifest</a>, the <a href="kitchen_corner.network.json">network</a> with its three agents and their instructions, and the <a href="links.json">link map</a>. Another agentic website can call this network, and its visitor's own key runs it. The prices themselves stay in this site's own code, where a model cannot invent them.</p>
+        <ul class="plain">
+          <li><strong>kitchen_consultant</strong> takes the sizes and the choices, prices the kitchen and books the measuring visit after you confirm it.</li>
+          <li><strong>offer_checker</strong> checks the total against the budget and prices one cheaper variant.</li>
+          <li><strong>worktop_scout</strong> asks Piatra Nova, a stone supplier on another origin, about availability and lead time.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Corner Kitchen · Str. Fabricii 14, Timisoara · a fictional showroom for the Open Agentic Web Challenge.</p>
+      <p><a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web MVP specification</a> · built on the reference browser runtime, Apache 2.0.</p>
+    </footer>
+  </body>
+</html>

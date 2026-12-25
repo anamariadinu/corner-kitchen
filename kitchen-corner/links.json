@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "kitchen_corner": {
+      "piatra_nova": "https://piatra-nova.pages.dev/piatra_nova"
+    }
+  }
+}
